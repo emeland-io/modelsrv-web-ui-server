@@ -112,7 +112,7 @@ The bundled emeland-ui version defaults to the `UI_VERSION` build arg in the [Do
 
 [`.gitlab-ci.yml`](.gitlab-ci.yml) includes the shared Go service pipeline from modelsrv (`.gitlab/ci/base/go-service.gitlab-ci.yml`): test, lint, and a Kaniko image build of the root `Dockerfile`.
 
-The image build passes `CI_SERVER_URL`, `CI_JOB_TOKEN`, and the emeland-ui project path as Docker build args. The emeland-ui project has to allow this project's CI job token to read its package registry.
+The image build passes `CI_SERVER_URL`, `CI_JOB_TOKEN`, and the project CI/CD variable `UI_PROJECT` (the emeland-ui project path) as Docker build args. Set `UI_PROJECT` on this project, with environment scope All and Protect variable off, so feature-branch pipelines receive it. The emeland-ui project has to allow this project's CI job token to read its package registry.
 
 ## Architecture
 

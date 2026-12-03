@@ -9,7 +9,7 @@ COPY . .
 RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -o modelsrv-web-ui-server ./cmd/modelsrv-web-ui-server
 
 FROM alpine:3.22 AS ui
-ARG UI_VERSION=v0.4.8-rc
+ARG UI_VERSION=v0.4.9-rc
 # Supplied at build time. Empty defaults keep the GitLab host, project path,
 # and token out of this file. CI passes CI_SERVER_URL and CI_JOB_TOKEN; a
 # local build passes GITLAB_HOST and GITLAB_TOKEN (PRIVATE-TOKEN).
