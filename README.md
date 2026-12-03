@@ -74,11 +74,26 @@ make build
 
 ### Docker
 
+The image bundles an `emeland-ui` generic package from GitLab. Pass the GitLab base URL, the emeland-ui project path (`group/project`), and a personal, project, or group access token with `read_package_registry`:
+
 ```bash
-docker build -t emeland-web-ui-server .
+export GITLAB_TOKEN=...
+export GITLAB_HOST=https://gitlab.example.com
+export UI_PROJECT=group/emeland-ui
+
+docker build \
+  --build-arg GITLAB_HOST \
+  --build-arg UI_PROJECT \
+  --build-arg GITLAB_TOKEN \
+  -t emeland-web-ui-server .
 
 # Build with a specific UI version (default is the UI_VERSION ARG in Dockerfile)
-docker build --build-arg UI_VERSION=v0.4.1-rc1 -t emeland-web-ui-server .
+docker build \
+  --build-arg GITLAB_HOST \
+  --build-arg UI_PROJECT \
+  --build-arg GITLAB_TOKEN \
+  --build-arg UI_VERSION=v0.4.1-rc1 \
+  -t emeland-web-ui-server .
 ```
 
 ### Container images (GHCR)
@@ -92,6 +107,12 @@ Images are published to `ghcr.io/emeland-io/modelsrv-web-ui-server`:
 | Manual (`workflow_dispatch`) | same as above depending on ref; optional `ui_version` input to override the Dockerfile default |
 
 The bundled emeland-ui version defaults to the `UI_VERSION` build arg in the [Dockerfile](Dockerfile). Update that ARG when bumping the UI dependency.
+
+## CI
+
+[`.gitlab-ci.yml`](.gitlab-ci.yml) includes the shared Go service pipeline from modelsrv (`.gitlab/ci/base/go-service.gitlab-ci.yml`): test, lint, and a Kaniko image build of the root `Dockerfile`.
+
+The image build passes `CI_SERVER_URL`, `CI_JOB_TOKEN`, and the emeland-ui project path as Docker build args. The emeland-ui project has to allow this project's CI job token to read its package registry.
 
 ## Architecture
 

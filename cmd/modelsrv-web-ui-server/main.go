@@ -250,8 +250,20 @@ func newMux(cfg muxConfig) http.Handler {
 			}
 			issuer := publicIssuerURL(cfg.authCfg.IssuerURL, r.Host)
 			cfg.logger.Debugw("auth config", "requestHost", r.Host, "configuredIssuer", cfg.authCfg.IssuerURL, "publicIssuer", issuer, "scheme", scheme, "clientID", cfg.authCfg.ClientID)
-			_, _ = fmt.Fprintf(w, `{"issuerUrl":%q,"clientId":%q,"redirectUri":"%s://%s/callback"}`,
-				issuer, cfg.authCfg.ClientID, scheme, r.Host)
+			payload, err := json.Marshal(struct {
+				IssuerURL   string `json:"issuerUrl"`
+				ClientID    string `json:"clientId"`
+				RedirectURI string `json:"redirectUri"`
+			}{
+				IssuerURL:   issuer,
+				ClientID:    cfg.authCfg.ClientID,
+				RedirectURI: scheme + "://" + r.Host + "/callback",
+			})
+			if err != nil {
+				http.Error(w, "internal error", http.StatusInternalServerError)
+				return
+			}
+			_, _ = w.Write(payload)
 		}
 	})
 

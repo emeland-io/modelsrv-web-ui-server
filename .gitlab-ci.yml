@@ -1,0 +1,25 @@
+# Shared EmELand pipeline. modelsrv hosts the base CI config (TBC golang and
+# docker, kaniko, pinned versions). This repo only includes it.
+#
+# Pin ref to a modelsrv tag instead of main for a reproducible pipeline.
+#
+# The Kaniko image build downloads the emeland-ui generic package. The host
+# and token are the predefined CI_SERVER_URL and CI_JOB_TOKEN. The emeland-ui
+# project must allow this project's job token to read its package registry.
+
+include:
+  - project: odc/emeland/modelsrv
+    ref: main
+    file: .gitlab/ci/base/go-service.gitlab-ci.yml
+
+variables:
+  # The main package is not at the module root.
+  GO_SBOM_OPTS: "-main cmd/modelsrv-web-ui-server"
+
+# Kaniko does not read a build-arg from the environment when only the name is
+# passed. CI_JOB_TOKEN is created for the job. UI_PROJECT comes from CI/CD
+# variables and must be exposed to this ref (not a protected variable on an
+# unprotected branch).
+docker-kaniko-build:
+  variables:
+    DOCKER_BUILD_ARGS: "--build-arg CI_SERVER_URL=$CI_SERVER_URL --build-arg CI_JOB_TOKEN=$CI_JOB_TOKEN --build-arg UI_PROJECT=$UI_PROJECT"
