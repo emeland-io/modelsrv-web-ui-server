@@ -44,10 +44,10 @@ func testMux(opts ...func(*muxConfig)) http.Handler {
 
 func TestSPAHandler_ServesIndexFallback(t *testing.T) {
 	dir := t.TempDir()
-	if err := os.WriteFile(filepath.Join(dir, "index.html"), []byte("<html>app</html>"), 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(dir, "index.html"), []byte("<html>app</html>"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(filepath.Join(dir, "style.css"), []byte("body{}"), 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(dir, "style.css"), []byte("body{}"), 0o600); err != nil {
 		t.Fatal(err)
 	}
 
@@ -434,7 +434,7 @@ func TestAuthToken_ForwardsIdPErrorAndLogs(t *testing.T) {
 func TestAuthToken_UnconfiguredDoesNotServeSPA(t *testing.T) {
 	core, observed := observer.New(zap.WarnLevel)
 	dir := t.TempDir()
-	if err := os.WriteFile(filepath.Join(dir, "index.html"), []byte("<html>app</html>"), 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(dir, "index.html"), []byte("<html>app</html>"), 0o600); err != nil {
 		t.Fatal(err)
 	}
 
