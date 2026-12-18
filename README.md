@@ -95,6 +95,13 @@ Images are published to `ghcr.io/emeland-io/modelsrv-web-ui-server`:
 
 The bundled emeland-ui version defaults to the `UI_VERSION` build arg in the [Dockerfile](Dockerfile). Update that ARG when bumping the UI dependency.
 
+### Updating the bundled UI
+
+1. A new `emeland-ui` tag on GitLab is mirrored to GitHub, where its release workflow publishes the tarball as a GitHub release.
+2. Renovate watches those releases and opens one MR per release that changes `ARG UI_VERSION` in the [Dockerfile](Dockerfile) (see [`renovate.json`](renovate.json)). Merge it.
+3. Push a `v*` tag for the server on GitLab. The tag is mirrored to GitHub, and the publish workflow pushes the image to GHCR. This step is manual.
+4. Renovate in `emeland-demo-stack-chart` then opens an MR that raises `image.server.tag`. Merging it deploys the new image to the Gardener demo.
+
 ## CI
 
 [`.gitlab-ci.yml`](.gitlab-ci.yml) includes the shared Go service pipeline from modelsrv (`.gitlab/ci/base/go-service.gitlab-ci.yml`): test, lint, and a Kaniko image build of the root `Dockerfile`.
