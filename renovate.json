@@ -1,6 +1,31 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended"
+    "local>odc/emeland/renovate-runner",
+    "local>odc/emeland/renovate-runner:go"
+  ],
+  "customManagers": [
+    {
+      "description": "emeland-ui version bundled into the image (ARG UI_VERSION in the Dockerfile), taken from the public GitHub releases",
+      "customType": "regex",
+      "managerFilePatterns": ["/(^|/)Dockerfile$/"],
+      "matchStrings": ["ARG UI_VERSION=(?<currentValue>\\S+)"],
+      "datasourceTemplate": "github-releases",
+      "depNameTemplate": "emeland-io/emeland-ui",
+      "versioningTemplate": "semver"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "emeland-ui releases: one MR per release as soon as it is published. All releases are -rc, so pre-releases must not be skipped. Keep this rule last so it overrides the shared rules.",
+      "matchDatasources": ["github-releases"],
+      "matchPackageNames": ["emeland-io/emeland-ui"],
+      "ignoreUnstable": false,
+      "groupName": null,
+      "schedule": [],
+      "minimumReleaseAge": null,
+      "prCreation": "immediate",
+      "dependencyDashboardApproval": false
+    }
   ]
 }
