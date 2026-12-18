@@ -74,26 +74,13 @@ make build
 
 ### Docker
 
-The image bundles an `emeland-ui` generic package from GitLab. Pass the GitLab base URL, the emeland-ui project path (`group/project`), and a personal, project, or group access token with `read_package_registry`:
+The image bundles the `emeland-ui` release tarball from `https://github.com/emeland-io/emeland-ui/releases`. No credentials are needed:
 
 ```bash
-export GITLAB_TOKEN=...
-export GITLAB_HOST=https://gitlab.example.com
-export UI_PROJECT=group/emeland-ui
-
-docker build \
-  --build-arg GITLAB_HOST \
-  --build-arg UI_PROJECT \
-  --build-arg GITLAB_TOKEN \
-  -t emeland-web-ui-server .
+docker build -t emeland-web-ui-server .
 
 # Build with a specific UI version (default is the UI_VERSION ARG in Dockerfile)
-docker build \
-  --build-arg GITLAB_HOST \
-  --build-arg UI_PROJECT \
-  --build-arg GITLAB_TOKEN \
-  --build-arg UI_VERSION=v0.4.1-rc1 \
-  -t emeland-web-ui-server .
+docker build --build-arg UI_VERSION=v0.4.13-rc -t emeland-web-ui-server .
 ```
 
 ### Container images (GHCR)
@@ -112,7 +99,7 @@ The bundled emeland-ui version defaults to the `UI_VERSION` build arg in the [Do
 
 [`.gitlab-ci.yml`](.gitlab-ci.yml) includes the shared Go service pipeline from modelsrv (`.gitlab/ci/base/go-service.gitlab-ci.yml`): test, lint, and a Kaniko image build of the root `Dockerfile`.
 
-The image build passes `CI_SERVER_URL`, `CI_JOB_TOKEN`, and the project CI/CD variable `UI_PROJECT` (the emeland-ui project path) as Docker build args. Set `UI_PROJECT` on this project, with environment scope All and Protect variable off, so feature-branch pipelines receive it. The emeland-ui project has to allow this project's CI job token to read its package registry.
+The image build downloads the emeland-ui tarball from the public GitHub release and needs no extra CI/CD variables.
 
 ## Architecture
 
