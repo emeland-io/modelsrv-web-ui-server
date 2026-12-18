@@ -3,9 +3,8 @@
 #
 # Pin ref to a modelsrv tag instead of main for a reproducible pipeline.
 #
-# The Kaniko image build downloads the emeland-ui generic package. The host
-# and token are the predefined CI_SERVER_URL and CI_JOB_TOKEN. The emeland-ui
-# project must allow this project's job token to read its package registry.
+# The image build downloads the emeland-ui tarball from the public GitHub
+# release, so no extra build args or tokens are needed.
 
 include:
   - project: odc/emeland/modelsrv
@@ -15,11 +14,3 @@ include:
 variables:
   # The main package is not at the module root.
   GO_SBOM_OPTS: "-main cmd/modelsrv-web-ui-server"
-
-# Kaniko does not read a build-arg from the environment when only the name is
-# passed. CI_JOB_TOKEN is created for the job. UI_PROJECT is a CI/CD variable
-# on this project: environment scope All, and Protect variable off so feature
-# branches receive it.
-docker-kaniko-build:
-  variables:
-    DOCKER_BUILD_ARGS: "--build-arg CI_SERVER_URL=$CI_SERVER_URL --build-arg CI_JOB_TOKEN=$CI_JOB_TOKEN --build-arg UI_PROJECT=$UI_PROJECT"
