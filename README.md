@@ -90,7 +90,7 @@ Images are published to `ghcr.io/emeland-io/modelsrv-web-ui-server`:
 | Trigger | Image tags |
 |---------|------------|
 | Push to `main` | `latest`, `main`, `sha-<commit>` |
-| GitHub Release published | semver tags from the release (e.g. `v0.1.0`, `0.1.0`, `0.1`, `0`); stable releases also get `latest` |
+| Push of a `v*` tag (mirrored from GitLab) | semver tags from the tag (e.g. `0.5.9`, `0.5`, `0`) |
 | Manual (`workflow_dispatch`) | same as above depending on ref; optional `ui_version` input to override the Dockerfile default |
 
 The bundled emeland-ui version defaults to the `UI_VERSION` build arg in the [Dockerfile](Dockerfile). Update that ARG when bumping the UI dependency.
