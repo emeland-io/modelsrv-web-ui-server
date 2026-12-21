@@ -8,7 +8,7 @@ RUN go mod download
 COPY . .
 RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -o modelsrv-web-ui-server ./cmd/modelsrv-web-ui-server
 
-FROM alpine:3.22 AS ui
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS ui
 ARG UI_VERSION=v0.4.13-rc
 SHELL ["/bin/ash", "-o", "pipefail", "-c"]
 RUN wget -qO- "https://github.com/emeland-io/emeland-ui/releases/download/${UI_VERSION}/emeland-ui-${UI_VERSION}.tar.gz" \
